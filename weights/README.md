@@ -18,10 +18,18 @@ wget https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov10n.pt
 sha256sum yolov10n.pt   # must match the table
 ```
 
-## Monitor heads of the main study (GitHub release)
+## Monitor heads of the main study (Hugging Face, GitHub release)
 
-The 12 monitor heads of the main study (YOLOv10-N, COCOMiniPerson-D) are attached to the GitHub release
-(https://github.com/beckerio/dobi/releases). Each file holds the head weights (`monitor_state_dict`), its training
+The 12 monitor heads of the main study (YOLOv10-N, COCOMiniPerson-D) are on Hugging Face
+(https://huggingface.co/Beckerio/dobi-monitor-heads) and attached to the GitHub release (https://github.com/beckerio/dobi/releases).
+Download from Hugging Face (needs `pip install huggingface_hub`):
+
+```bash
+hf download Beckerio/dobi-monitor-heads tau_pchip_s0.pt --local-dir weights   # one head
+hf download Beckerio/dobi-monitor-heads --include "*.pt" --include SHA256SUMS --local-dir weights   # all 12 heads + SHA256SUMS
+```
+
+The weights are released under AGPL-3.0 (see the License section of the main README). Each file holds the head weights (`monitor_state_dict`), its training
 arguments (`train_args`, data locations as placeholders), the threshold grid (`tau_grid`) and the training regimes
 (`subsets_info`); optimizer state and loss history were removed. The head weights are bitwise identical to the
 checkpoints used for the paper. Load with `torch.load(path, map_location="cpu", weights_only=True)`.

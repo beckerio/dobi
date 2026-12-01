@@ -6,6 +6,8 @@ Fraunhofer IOSB
 
 Paper: https://arxiv.org/abs/2611.34252
 
+Weights: https://huggingface.co/Beckerio/dobi-monitor-heads
+
 ## Abstract
 
 A detector scores candidate detections, but the recall and false alarms at a given confidence threshold
@@ -62,10 +64,11 @@ The skipped figures need input files that are not part of this version (see [Con
 
 ### (c) DOBI on your own image
 
-Download `yolov10n.pt` and a monitor head (for example `tau_pchip_s0.pt` from the GitHub release) into `weights/`
-([weights/README.md](weights/README.md)), then:
+Download `yolov10n.pt` and a monitor head into `weights/` ([weights/README.md](weights/README.md)). The monitor heads
+are on Hugging Face (https://huggingface.co/Beckerio/dobi-monitor-heads) and attached to the GitHub release; from Hugging Face (needs `pip install huggingface_hub`):
 
 ```bash
+hf download Beckerio/dobi-monitor-heads tau_pchip_s0.pt --local-dir weights
 python examples/image_to_curve.py --image my_image.jpg --detector weights/yolov10n.pt --monitor weights/tau_pchip_s0.pt --plot curve.png
 ```
 
@@ -163,8 +166,9 @@ images or annotations are included. BDD100K is used by reference only.
 
 ## Weights
 
-No weights are stored in this repository. The detector is the unchanged Ultralytics YOLOv10-N release; the 12 monitor
-heads of the main study are attached to the GitHub release. URLs and SHA-256: [weights/README.md](weights/README.md).
+No weights are stored in this repository. The detector is the unchanged Ultralytics YOLOv10-N release. The 12 monitor
+heads of the main study are on Hugging Face (https://huggingface.co/Beckerio/dobi-monitor-heads) and attached to the GitHub release
+(https://github.com/beckerio/dobi/releases). URLs, download commands and SHA-256: [weights/README.md](weights/README.md).
 
 ## Numerical precision
 
@@ -217,7 +221,9 @@ If you use this code in academic work, please consider citing the following pape
 * Every source file states its license in an SPDX header. Third-party code and dependencies: `THIRD_PARTY_NOTICES.md`.
 * Datasets and weights: COCO and COCOMiniPerson-D (derived from COCO-2017) and BDD100K are not redistributed; see
   [DATA.md](DATA.md). The detector weights are the unchanged Ultralytics releases (AGPL-3.0) and are not included.
-  The monitor heads were trained by us on features of the frozen detector and are published with the GitHub release
-  ([weights/README.md](weights/README.md)).
+  The monitor heads (weights) are published on Hugging Face (https://huggingface.co/Beckerio/dobi-monitor-heads) and with the GitHub release
+  ([weights/README.md](weights/README.md)). The code of the monitor heads is Apache-2.0. These weights are released
+  under AGPL-3.0, because they were trained with AGPL-3.0 training code on features of the Ultralytics YOLOv10-N
+  detector (AGPL-3.0).
 
 This note is for orientation only and is not legal advice.

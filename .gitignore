@@ -9,3 +9,5 @@ configs/paths.yaml
 /outputs/
 # weights are downloaded, not committed (see weights/README.md)
 weights/*.pt
+weights/SHA256SUMS
+weights/.cache/
